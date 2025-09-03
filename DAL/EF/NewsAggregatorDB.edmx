@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="NewsAggregatorDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NewsArticle">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Content" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="PublishDate" Type="datetime" Nullable="false" />
+          <Property Name="CategoryId" Type="int" Nullable="false" />
+          <Property Name="SourceId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NewsSource">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="WebsiteUrl" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__NewsArtic__Categ__145C0A3F">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="NewsArticle" Type="Self.NewsArticle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="NewsArticle">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__NewsArtic__Sourc__15502E78">
+          <End Role="NewsSource" Type="Self.NewsSource" Multiplicity="1" />
+          <End Role="NewsArticle" Type="Self.NewsArticle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NewsSource">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="NewsArticle">
+              <PropertyRef Name="SourceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NewsAggregatorDBModelStoreContainer">
+          <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NewsArticle" EntityType="Self.NewsArticle" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NewsSource" EntityType="Self.NewsSource" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__NewsArtic__Categ__145C0A3F" Association="Self.FK__NewsArtic__Categ__145C0A3F">
+            <End Role="Category" EntitySet="Category" />
+            <End Role="NewsArticle" EntitySet="NewsArticle" />
+          </AssociationSet>
+          <AssociationSet Name="FK__NewsArtic__Sourc__15502E78" Association="Self.FK__NewsArtic__Sourc__15502E78">
+            <End Role="NewsSource" EntitySet="NewsSource" />
+            <End Role="NewsArticle" EntitySet="NewsArticle" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="NewsAggregatorDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="NewsArticles" Relationship="Self.FK__NewsArtic__Categ__145C0A3F" FromRole="Category" ToRole="NewsArticle" />
+        </EntityType>
+        <EntityType Name="NewsArticle">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Content" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PublishDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CategoryId" Type="Int32" Nullable="false" />
+          <Property Name="SourceId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Category" Relationship="Self.FK__NewsArtic__Categ__145C0A3F" FromRole="NewsArticle" ToRole="Category" />
+          <NavigationProperty Name="NewsSource" Relationship="Self.FK__NewsArtic__Sourc__15502E78" FromRole="NewsArticle" ToRole="NewsSource" />
+        </EntityType>
+        <EntityType Name="NewsSource">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="WebsiteUrl" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="NewsArticles" Relationship="Self.FK__NewsArtic__Sourc__15502E78" FromRole="NewsSource" ToRole="NewsArticle" />
+        </EntityType>
+        <Association Name="FK__NewsArtic__Categ__145C0A3F">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="NewsArticle" Type="Self.NewsArticle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="NewsArticle">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__NewsArtic__Sourc__15502E78">
+          <End Role="NewsSource" Type="Self.NewsSource" Multiplicity="1" />
+          <End Role="NewsArticle" Type="Self.NewsArticle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NewsSource">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="NewsArticle">
+              <PropertyRef Name="SourceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NewsAggregatorDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Categories" EntityType="Self.Category" />
+          <EntitySet Name="NewsArticles" EntityType="Self.NewsArticle" />
+          <EntitySet Name="NewsSources" EntityType="Self.NewsSource" />
+          <AssociationSet Name="FK__NewsArtic__Categ__145C0A3F" Association="Self.FK__NewsArtic__Categ__145C0A3F">
+            <End Role="Category" EntitySet="Categories" />
+            <End Role="NewsArticle" EntitySet="NewsArticles" />
+          </AssociationSet>
+          <AssociationSet Name="FK__NewsArtic__Sourc__15502E78" Association="Self.FK__NewsArtic__Sourc__15502E78">
+            <End Role="NewsSource" EntitySet="NewsSources" />
+            <End Role="NewsArticle" EntitySet="NewsArticles" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="NewsAggregatorDBModelStoreContainer" CdmEntityContainer="NewsAggregatorDBEntities">
+          <EntitySetMapping Name="Categories">
+            <EntityTypeMapping TypeName="NewsAggregatorDBModel.Category">
+              <MappingFragment StoreEntitySet="Category">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NewsArticles">
+            <EntityTypeMapping TypeName="NewsAggregatorDBModel.NewsArticle">
+              <MappingFragment StoreEntitySet="NewsArticle">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Content" ColumnName="Content" />
+                <ScalarProperty Name="PublishDate" ColumnName="PublishDate" />
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+                <ScalarProperty Name="SourceId" ColumnName="SourceId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NewsSources">
+            <EntityTypeMapping TypeName="NewsAggregatorDBModel.NewsSource">
+              <MappingFragment StoreEntitySet="NewsSource">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="WebsiteUrl" ColumnName="WebsiteUrl" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
